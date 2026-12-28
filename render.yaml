@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: flacdownloader-eclipse-addon
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20.19.0
+      - key: FLACDOWNLOADER_BASE_URL
+        value: https://flacdownloader.com
+      - key: POLL_INTERVAL_MS
+        value: "1000"
+      - key: MAX_POLLS
+        value: "120"

@@ -1,0 +1,12 @@
+{
+  "name": "flacdownloader-eclipse-addon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Eclipse Music HTTP addon for FlacDownloader",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
