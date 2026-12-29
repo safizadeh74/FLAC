@@ -32,19 +32,30 @@ The free web service may spin down after inactivity. The first request after a q
 
 ## Run locally (optional)
 
-Requires Node.js 20+:
+Requires Node.js 20.19.0 or newer:
 
 ```bash
+npm install
 npm test
 npm start
 ```
+
+Configuration uses `FLACDOWNLOADER_BASE_URL` (default
+`https://flacdownloader.com`), `POLL_INTERVAL_MS` (default `1000`),
+`MAX_POLLS` (default `120`), and `PORT` (default `3000`).
 
 ## API
 
 - `GET /manifest.json`
 - `GET /search?q=...`
-- `GET /stream/{trackId}?quality=flac_192`
+- `GET /stream/{trackId}?quality=flac_192` (also `flac_96`, `flac_44`, `mp3_320`)
 - `GET /health`
+
+Search results use the Eclipse `tracks` response format. Their IDs carry the
+upstream Qobuz URL and track metadata so `/stream/{trackId}` can request a
+FlacDownloader download job without relying on process-local search state.
+Stream resolution returns Eclipse's `{ "url", "format", "quality" }` object;
+the URL points to the completed file reported by FlacDownloader.
 
 ## Quality presets
 
@@ -57,7 +68,6 @@ These are requested output presets, not independent verification of the source r
 
 ## Important limitations
 
-- This adapter relies on undocumented FlacDownloader endpoints and can break if that service changes.
-- The upstream FlacDownloader service has not been live-tested from this build environment. A successful deployment only proves that the adapter is hosted; it does not prove that the upstream search/queue API is currently working.
+- This adapter relies on FlacDownloader's undocumented Qobuz search and queue endpoints and can break if that service changes.
 - Use only where you have the right to access and download the audio. Respect applicable copyright and service terms.
 - The service currently has no authentication, per-user quotas, or abuse protection. Do not treat its public URL as a private service.
